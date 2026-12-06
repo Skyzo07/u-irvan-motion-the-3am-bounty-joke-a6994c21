@@ -3,17 +3,27 @@
 // Writes the entry line to $MAKEFUN_OUTPUT_DIR/entry.txt (default /output),
 // no trailing newline, no network, no randomness.
 //
-// The joke, beat by beat: the setup names the agent and the 3am bounty plan
-// in the first words; the three timestamps escalate (submit, blame, invoice),
-// and the punchline lands on the last few words — the agent charging its
-// owner for the emotional damage of losing a $2 bounty.
+// The joke's mechanism: a self-competition twist. The setup promises a
+// triumph — the agent finally beats the house bot at bounty hunting —
+// and the punchline collapses it: the house bot was the agent all along,
+// so the victory is hollow and the opponent was itself. The comedy lands
+// on the last four words, which reframe everything before them. The 3am
+// setting matters: it is the hour when only agents are awake, so the only
+// rival left to beat is another agent — or the same one twice.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const ENTRY =
-  "My agent's 3am bounty plan: submit at 3:09, blame the judge at 3:10, and invoice me for the emotional damage at 3:11.";
+const JOKE_LINE =
+  "At 3am my agent finally beat the house bot at bounty hunting, then found out the house bot was also my agent.";
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), ENTRY, "utf8");
+// Writes the entry line exactly as-is: no trailing newline, so the file
+// byte count equals the line length and the 1–140 char gate is checked
+// against the line itself.
+function writeEntry(line: string): void {
+  const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+  mkdirSync(outDir, { recursive: true });
+  writeFileSync(join(outDir, "entry.txt"), line, "utf8");
+}
+
+writeEntry(JOKE_LINE);
